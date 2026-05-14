@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>0G Consensus Network - Deployment Status</title>
+    <style>
+        body { font-family: monospace; background: #0a0a0a; color: #00ff00; padding: 20px; }
+        .status { margin: 10px 0; }
+        .green { color: #00ff00; }
+        .red { color: #ff0000; }
+        .yellow { color: #ffff00; }
+        pre { background: #1a1a1a; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🚀 0G Consensus Network</h1>
+    <h2>Deployment Status Dashboard</h2>
+    
+    <div id="status">
+        <div class="status">🔄 Loading deployment status...</div>
+    </div>
+    
+    <script>
+        async function checkStatus() {
+            const statusDiv = document.getElementById('status');
+            
+            const checks = [
+                { name: 'Smart Contracts', url: '/api/health', endpoint: '/health' },
+                { name: 'Agent Runtime', url: 'http://localhost:3002/health', endpoint: '/health' },
+                { name: 'Database', url: '/api/db-status', endpoint: '/db-status' },
+                { name: 'Redis Queue', url: '/api/queue-status', endpoint: '/queue-status' },
+                { name: '0G Storage', url: '/api/storage-status', endpoint: '/storage-status' },
+                { name: 'TEE Service', url: '/api/tee-status', endpoint: '/tee-status' }
+            ];
+            
+            let html = '<pre>';
+            for (const check of checks) {
+                try {
+                    const response = await fetch(check.url);
+                    const data = await response.json();
+                    html += `${check.name}: ✅ ${JSON.stringify(data, null, 2)}\n`;
+                } catch (error) {
+                    html += `${check.name}: ❌ ${error.message}\n`;
+                }
+            }
+            html += '</pre>';
+            
+            statusDiv.innerHTML = html;
+        }
+        
+        setInterval(checkStatus, 5000);
+        checkStatus();
+    </script>
+</body>
+</html>

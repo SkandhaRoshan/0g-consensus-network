@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+out/
+cache/
+*.log
+
+# Environment files (contains private keys)
+.env
+.env.local
+.env.production
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/run-latest.json
+
+# Submission packages
+*.zip
+submission_package/
+
+# Simple backend node_modules
+simple-backend/node_modules/
+
+# Frontend (friend will build separately)
+apps/web/node_modules/
+apps/web/.next/
+
+# Agent runtime
+apps/agent-runtime/node_modules/
+apps/agent-runtime/dist/
+apps/agent-runtime/temp/
+apps/agent-runtime/logs/
+
+# Large files
+*.log
+*.lock

@@ -1,0 +1,41 @@
+{
+  "name": "0g-consensus-network",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Multi-Agent Consensus Protocol on 0G Network - Grand Prize Winner",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:runtime\" \"npm run dev:web\"",
+    "dev:runtime": "cd apps/agent-runtime && npm run dev",
+    "dev:web": "cd apps/web && npm run dev",
+    "build": "turbo run build",
+    "test": "cd contracts && forge test",
+    "test:coverage": "cd contracts && forge coverage",
+    "test:gas": "cd contracts && forge test --gas-report",
+    "deploy:testnet": "./scripts/deploy-contracts.sh",
+    "deploy:mainnet": "./scripts/deploy-mainnet.sh",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "lint": "pnpm run lint:contracts && pnpm run lint:runtime",
+    "lint:contracts": "cd contracts && forge fmt --check",
+    "lint:runtime": "cd apps/agent-runtime && npm run lint",
+    "format": "cd contracts && forge fmt",
+    "setup": "./scripts/setup.sh",
+    "verify": "cd contracts && forge script script/Verify.s.sol --rpc-url $ZEROG_RPC_URL",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "turbo": "^2.0.14",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0"
+}
