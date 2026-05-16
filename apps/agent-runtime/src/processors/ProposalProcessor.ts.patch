@@ -1,0 +1,4 @@
+            const selectedAgents = await Promise.all(data.agents.map(async addr => ({
+                address: addr,
+                profile: await this.registry.getAgentProfile(addr)
+            })));

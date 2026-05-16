@@ -1,12 +1,15 @@
-import { pool, createTables } from './schema'
-import { logger } from '../utils/logger'
+import { createTables, closeDatabase } from './schema';
+import { logger } from '../utils/logger';
 
-export async function initializeDatabase() {
-  try {
-    await createTables()
-    logger.info('Database initialized successfully')
-  } catch (error) {
-    logger.error('Failed to initialize database:', error)
-    throw error
-  }
+export async function initializeDatabase(): Promise<void> {
+    try {
+        await createTables();
+        logger.info('Database initialized successfully');
+    } catch (error) {
+        logger.error('Database initialization failed', error);
+        throw error;
+    }
 }
+
+// Optionally call this on app shutdown (e.g., in index.ts)
+export { closeDatabase };

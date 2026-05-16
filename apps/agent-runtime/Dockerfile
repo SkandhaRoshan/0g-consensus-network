@@ -6,9 +6,8 @@ WORKDIR /app
 COPY package*.json ./
 COPY tsconfig.json ./
 
-# Install dependencies
-RUN npm ci --only=production
-RUN npm install -D typescript @types/node
+# Install dependencies (including devDependencies for build)
+RUN npm ci
 
 # Copy source code
 COPY src ./src
@@ -26,13 +25,14 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package*.json ./
 
-# Create temp directory for 0G Storage
+# Create temp directory for 0G Storage uploads
 RUN mkdir -p /app/temp
 
-# Expose port
+# Expose HTTP and WebSocket ports
 EXPOSE 3002
+EXPOSE 3003
 
-# Health check
+# Health check (HTTP only)
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD node -e "require('http').get('http://localhost:3002/health', (r) => {r.statusCode === 200 ? process.exit(0) : process.exit(1)})"
 

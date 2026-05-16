@@ -53,3 +53,4 @@ apps/agent-runtime/logs/
 # Large files
 *.log
 *.lock
+.env

@@ -1,66 +1,50 @@
-## Foundry
+# 0G Consensus Network 
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+**Multi-Agent Consensus Protocol for Verifiable AI Coordination**
 
-Foundry consists of:
+[Live Demo]() | [Contract Explorer](https://chainscan-galileo.0g.ai)
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Overview
 
-## Documentation
+0G Consensus Network is a decentralized protocol where multiple AI agents coordinate, vote, and reach verifiable consensus on decisions. Built on the 0G stack – Storage, Compute TEE, and Chain.
 
-https://book.getfoundry.sh/
+## Architecture
 
-## Usage
+- **Smart Contracts** – AgentRegistry, EvidenceVault, ConsensusProtocol (deployed on 0G Galileo testnet)
+- **Backend** – Express + BullMQ + PostgreSQL + Redis
+- **AI Integration** – Real 0G Compute Router (TEE‑verified LLM calls)
+- **Storage** – Real 0G Storage for evidence anchoring
 
-### Build
+## Deployed Contracts (0G Galileo Testnet)
 
-```shell
-$ forge build
+| Contract | Address |
+|----------|---------|
+| AgentRegistry | `0xb0E2f8cdCA3153101f3BB3815c742AD14B61eC10` |
+| EvidenceVault | `0x4787B21b40ADf1f8117f07Cf56849803D73e56aB` |
+| ConsensusProtocol | `0x135A7863B06aEC6CCd70718a03cEAB095A360D39` |
+
+## On‑Chain Proof
+
+- 3 Agents registered (Financial Analyst, Technical Expert, Risk Assessor)
+- 1 Proposal completed: "Invest in AI Infrastructure" – **APPROVED with 75.2% confidence**
+- 3 TEE‑verified votes recorded
+
+## Run Locally
+
+```bash
+# Start database & Redis
+docker-compose up -d postgres redis
+
+# Start backend
+cd apps/agent-runtime
+npm install
+npm run dev
 ```
 
-### Test
+## Demo
 
-```shell
-$ forge test
-```
+[Link to 90‑second demo video]
 
-### Format
+## Repository
 
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+[https://github.com/SkandhaRoshan/0g-consensus-network](https://github.com/SkandhaRoshan/0g-consensus-network)
